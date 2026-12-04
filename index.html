@@ -64,8 +64,9 @@
   .readout .live{color:var(--ink);background:var(--phosphor);border-color:var(--phosphor);font-weight:700;}
   .readout .live::before{content:"●";margin-right:6px;animation:blink 1.4s infinite;}
   @keyframes blink{50%{opacity:.2;}}
-  .hero h1{font-size:clamp(2.6rem,6.4vw,5.4rem);font-weight:800;max-width:980px;letter-spacing:-0.035em;line-height:1.0;}
-  .hero h1 em.s{color:var(--phosphor);font-size:1.06em;}
+  .hero h1{font-size:clamp(3rem,8.4vw,7rem);font-weight:800;letter-spacing:-0.04em;line-height:.95;margin:0;}
+  .hero .tagline{font-size:clamp(1.4rem,3vw,2.3rem);font-weight:500;letter-spacing:-0.02em;line-height:1.2;margin:18px 0 0;color:var(--on-dark);}
+  .hero .tagline em.s{color:var(--phosphor);font-size:1.08em;}
   .hero-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-top:28px;}
   .hero p.lede{font-size:1.12rem;color:var(--on-dark-muted);max-width:560px;margin:0;}
   .hero p.lede b{color:var(--on-dark);font-weight:500;}
@@ -184,7 +185,7 @@
   .filters button[aria-pressed="true"]{background:var(--ink);color:var(--phosphor);}
   .project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;}
   @media(max-width:760px){.project-grid{grid-template-columns:1fr;}}
-  .pcard{background:#fff;border:2px solid var(--ink);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;box-shadow:var(--hard);transition:transform .2s,box-shadow .2s;}
+  .pcard{background:#fff;border:2px solid var(--ink);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;box-shadow:var(--hard);transition:transform .2s,box-shadow .2s,opacity .25s;}
   .pcard:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink);}
   .pcard.hide{display:none;}
   .pcover{position:relative;height:230px;width:100%;background:var(--paper-2);overflow:hidden;border-bottom:2px solid var(--ink);display:flex;align-items:center;justify-content:center;}
@@ -223,6 +224,21 @@
   .gallery img.contain{object-fit:contain;padding:8px;}
   .gallery figure:hover img{transform:scale(1.05);}
   .gallery figcaption{font-family:var(--mono);font-size:.68rem;padding:6px 8px;border-top:1.5px solid var(--ink);}
+  .outcome{background:var(--phosphor);border:2px solid var(--ink);border-radius:8px;padding:12px 16px;font-weight:600;font-size:1rem;line-height:1.45;margin:14px 0 4px;}
+  .outcome span{font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.1em;background:var(--ink);color:var(--phosphor);padding:2px 7px;border-radius:3px;margin-right:10px;vertical-align:2px;}
+  .cs{display:grid;grid-template-columns:130px 1fr;border-top:2px solid var(--ink);margin-top:6px;}
+  .cs-k,.cs-v{padding:14px 0;border-bottom:1px solid var(--rule);}
+  .cs-k{font-family:var(--mono);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--coral-ink);padding-top:17px;}
+  .cs-v{color:var(--muted);font-size:.95rem;}
+  .cs-v .did li{margin-bottom:6px;}
+  .cs-v .did li:last-child{margin-bottom:0;}
+  @media(max-width:600px){.cs{grid-template-columns:1fr;}.cs-k{border-bottom:none;padding-bottom:0;}}
+  .result{font-size:.88rem;color:var(--ink);border-left:3px solid var(--phosphor-dim);padding:2px 0 2px 10px;margin:-4px 0 14px;}
+  .result b{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;color:var(--coral-ink);margin-right:6px;}
+  .formula{font-family:var(--mono);font-size:.78rem;color:var(--on-dark);background:#0A0D12;border:1px solid #2B3342;border-radius:6px;padding:10px 12px;margin-top:12px;}
+  .formula b{color:var(--phosphor);font-size:.9rem;}
+  .formula span{display:block;color:var(--on-dark-muted);font-size:.7rem;margin-top:4px;}
+  .project-grid:has(.pcard:hover) .pcard:not(:hover),.xp:has(details:hover) details:not(:hover){opacity:.55;}
   .role{background:var(--ink);color:var(--on-dark);border-radius:8px;padding:12px 16px;font-size:.9rem;margin-top:18px;}
   .role b{color:var(--phosphor);font-family:var(--mono);font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;margin-right:6px;}
   #lightbox{max-width:min(1100px,96vw);background:transparent;box-shadow:none;border:none;}
@@ -232,7 +248,7 @@
 
   /* ---------- EXPERIENCE ---------- */
   .xp{display:flex;flex-direction:column;gap:16px;}
-  .xp details{background:#fff;border:2px solid var(--ink);border-radius:12px;transition:box-shadow .2s,transform .2s,opacity .7s;}
+  .xp details{background:#fff;border:2px solid var(--ink);border-radius:12px;transition:box-shadow .2s,transform .2s,opacity .3s;}
   .xp details:hover,.xp details[open]{box-shadow:var(--hard);}
   .xp summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:170px 1fr auto;gap:20px;padding:20px 22px;align-items:start;}
   .xp summary::-webkit-details-marker{display:none;}
@@ -306,11 +322,11 @@
     <div class="readout">
       <span class="live">OPEN TO MEDICAL DEVICE ROLES</span>
       <span>M.S. BME · UNIVERSITY OF FLORIDA · MAY 2027</span>
-      <span>GAINESVILLE, FL</span>
     </div>
-    <h1>Shraddha Mandhare builds medical devices <em class="s">and proves they work.</em></h1>
+    <h1>Shraddha Mandhare</h1>
+    <p class="tagline">Biomedical engineer. I build medical devices <em class="s">and prove they work.</em></p>
     <div class="hero-sub">
-      <p class="lede">Biomedical engineer working on <b>sub-scalp EEG for epilepsy</b>, with <b>18 months of regulated V&amp;V</b> at Emerson behind me.</p>
+      <p class="lede">Currently developing head phantoms and electrodes for <b>sub-scalp EEG in epilepsy</b> at UF, backed by <b>18 months of regulated V&amp;V</b> at Emerson.</p>
       <div class="cta-row">
         <a class="btn btn-coral" href="#projects">See my work ↓</a>
         <a class="btn btn-line" href="RESUME.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
@@ -381,7 +397,7 @@
           <h3>Development of Head Phantom and Electrodes for Sub-Scalp EEG (ssEEG) Recording</h3>
           <p class="hook">Sub-scalp EEG could give people with epilepsy months of seizure monitoring from under the skin. To test it safely, we built a head that conducts like a real one, then played pre-ictal and ictal EEG through it.</p>
           <div class="chips">
-            <span class="chip"><b>0.5–0.6 mm</b> skull layer</span>
+            <span class="chip"><b>8 mm</b> skull layer</span>
             <span class="chip"><b>4-ch</b> electrode array + PCB</span>
             <span class="chip"><b>Seizure</b> waveforms recovered</span>
           </div>
@@ -411,6 +427,7 @@
           <h4>Dialing in a skull you can cast</h4>
           <p class="small">Four-point-probe resistivity of each dental plaster–saline sample against the human skull (log scale). Hover a bar.</p>
           <div class="chart" id="resChart"></div>
+          <div class="formula"><b>ρ = R · (W · t) / L</b><span>R from the four-point probe · W = 1 cm width · L = 2.5 cm probe spacing · t = sample thickness</span><span>Sample 11: 60.4 kΩ × (1 × 0.25 cm) / 2.5 cm = 6.04 × 10³ Ω·cm ≈ 60.4 Ω·m vs 66.7 Ω·m skull</span></div>
           <p class="small" style="margin-top:10px">Sample 11 matched resistivity, but the saline mix was too runny to cast thin. The final skull uses a plaster–DI water recipe.</p>
         </div>
         <div>
@@ -443,6 +460,7 @@
           <div class="kicker">Wearable device · Team of 5</div>
           <h4>GatorCatch: Wearable Vacuum-Assisted Urinary Collection Device</h4>
           <p>A discreet, catheter-free way for women with urinary incontinence to stay dry. The design concept was mine.</p>
+          <div class="result"><b>RESULT</b>Class II 510(k) strategy + 3D-printed prototype</div>
           <div class="tags"><span class="tag">Class II · <b>510(k)</b></span><span class="tag">SolidWorks</span><span class="tag">3D-printed prototype</span></div>
         </div>
       </button>
@@ -453,6 +471,7 @@
           <div class="kicker">Customer discovery · i-Corps</div>
           <h4>Gator Grabber: TAVR Explant Device</h4>
           <p>Capturing calcium fragments during TAVR valve removal to cut periprocedural stroke risk.</p>
+          <div class="result"><b>RESULT</b>Go/no-go assessment from 15 stakeholder interviews</div>
           <div class="tags"><span class="tag"><b>15</b> stakeholder interviews</span><span class="tag">Go / no-go</span><span class="tag">510(k) + IP</span></div>
         </div>
       </button>
@@ -463,6 +482,7 @@
           <div class="kicker">CAD · Biomaterials</div>
           <h4>Bone Tissue Scaffold Design</h4>
           <p>A 3D-printable porous scaffold with interconnected channels for cell migration and vascularization.</p>
+          <div class="result"><b>RESULT</b>Print-ready STL + design report, open on GitHub</div>
           <div class="tags"><span class="tag"><b>20 mm</b> cube</span><span class="tag"><b>~1.5 mm</b> pores</span><span class="tag">HA / TCP</span><span class="tag">Fusion 360</span></div>
         </div>
       </button>
@@ -473,6 +493,7 @@
           <div class="kicker">Biosignals · Machine learning</div>
           <h4>Mobile Emotion Recognition using Machine Learning</h4>
           <p>Reading emotional state from the body: facial EMG, pulse, typing rhythm and speech.</p>
+          <div class="result"><b>RESULT</b>Multimodal EMG / PPG / speech acquisition workflow</div>
           <div class="tags"><span class="tag">EMG · PPG</span><span class="tag">Feature extraction</span><span class="tag">Classification</span></div>
         </div>
       </button>
@@ -496,7 +517,7 @@
         </summary>
         <ul>
           <li>Fabricated a multilayer head phantom (conductive gel brain + skull layer); evaluated neural signal transmission with controlled waveform inputs, surface electrodes and an oscilloscope.</li>
-          <li>Tested 11 dental plaster–saline formulations with a four-point probe, reaching resistivity within ~9% of human skull; then optimized a plaster–DI water recipe for a 0.5–0.6 mm skull layer.</li>
+          <li>Tested 11 dental plaster–saline formulations with a four-point probe, reaching resistivity within ~9% of human skull; then optimized a plaster–DI water recipe for an 8 mm skull layer.</li>
           <li>Ran signal transmission experiments across electrode positions and input amplitudes. Identified electrode placement, grounding and baseline noise as the key drivers of waveform quality.</li>
           <li>Developing an electrode array and acquisition PCB for long-term sub-scalp EEG monitoring in epilepsy. <a href="#sseeg">See the project</a></li>
         </ul>
@@ -597,13 +618,13 @@
 
 <button id="toTop" aria-label="Back to top">↑</button>
 
-<!-- ================= PROJECT DIALOGS ================= -->
+<!-- ================= PROJECT DIALOGS (case-study format) ================= -->
 <dialog id="dlg-sseeg">
   <button class="dlg-close" aria-label="Close">×</button>
   <div class="dlg-inner">
     <span class="badge">Now · NIT Lab, UF</span>
     <h3>Head Phantom &amp; Electrodes for Sub-Scalp EEG</h3>
-    <p class="hook">Sub-scalp EEG places electrodes just under the scalp for long-term seizure monitoring in epilepsy. To test the device safely, we built a head that behaves electrically like a real one.</p>
+    <div class="outcome"><span>RESULT</span>A multi-layer head phantom that carries real pre-ictal → ictal seizure EEG through an 8 mm skull to a sub-scalp EEG PCB, with skull material within ~9% of human resistivity.</div>
     <div class="gallery">
       <figure><img src="eeg-dipole-base.jpg" alt="Hexagonal base with dipole antenna wires"><figcaption>Dipole antenna base</figcaption></figure>
       <figure><img src="eeg-gel-phantom.jpg" alt="Gelatin brain phantom"><figcaption>Conductive gel brain</figcaption></figure>
@@ -614,14 +635,25 @@
       <figure><img src="eeg-pcb-test.jpg" alt="Acquisition PCB mounted on the phantom"><figcaption>ssEEG PCB on phantom</figcaption></figure>
       <figure><img src="eeg-ictal-scope.jpg" alt="Oscilloscope showing ictal bursts recorded from the head phantom"><figcaption>Ictal bursts through the phantom</figcaption></figure>
     </div>
-    <h4>Highlights</h4>
-    <ul class="did">
-      <li>Gelatin–saline brain (5 L batches) cast in a 3D-printed head mold, with dipole antennas in the frontal and parietal regions acting as neural sources.</li>
-      <li>Skull material iterated over 11 plaster–saline samples using a four-point probe; final 0.5–0.6 mm plaster–DI water skull cast in reusable Mold Star silicone molds.</li>
-      <li>Built up from sine waves to stitched pre-ictal → ictal seizure EEG, delivered with an arbitrary waveform generator and recovered by surface electrodes, an Intan / A-M Systems headstage and the lab's ssEEG PCB.</li>
-      <li>Electrode study: 10×3 mm vs 4×4 mm gold electrodes at 10, 12.5 and 15 mm pitch; smaller electrodes raised the detection threshold by ~0.5 mV.</li>
-      <li>Next: a flexible polyimide electrode strip, header-based electrodes, and a skin-mimicking layer.</li>
-    </ul>
+    <div class="cs">
+      <div class="cs-k">Problem</div>
+      <div class="cs-v">A sub-scalp EEG implant for epilepsy has to be validated on the bench before any animal or human testing. A gel-only phantom conducts too well: without a skull layer, signals barely attenuate, so it says little about real recording conditions.</div>
+      <div class="cs-k">What I did</div>
+      <div class="cs-v"><ul class="did">
+        <li>Cast a gelatin–saline brain (5 L batches) in a 3D-printed head mold, with dipole antennas in the frontal and parietal regions as neural sources.</li>
+        <li>Characterized 11 plaster–saline skull formulations with a four-point probe, then cast an 8 mm plaster–DI water skull in reusable silicone molds.</li>
+        <li>Stepped up from sine waves to stitched pre-ictal → ictal EEG from an arbitrary waveform generator. Recorded with surface electrodes, an Intan / A-M Systems headstage and the lab's ssEEG PCB.</li>
+        <li>Compared gold electrodes of 10×3 mm and 4×4 mm at 10, 12.5 and 15 mm pitch.</li>
+      </ul></div>
+      <div class="cs-k">Result</div>
+      <div class="cs-v"><ul class="did">
+        <li>Ictal bursts recovered through the skull on both the scope and the PCB.</li>
+        <li>Per-channel detection thresholds of 1.5–3.1 mV; smaller electrodes raised the threshold by ~0.5 mV.</li>
+        <li>Electrode placement, grounding/reference contact and 60 Hz noise identified as the main drivers of signal quality.</li>
+      </ul></div>
+      <div class="cs-k">Next</div>
+      <div class="cs-v">A flexible polyimide electrode strip, header-based electrodes, and a skin-mimicking layer.</div>
+    </div>
     <div class="role"><b>Tools</b> Signal generator / AWG, oscilloscope, four-point probe, Intan RHD, MATLAB, soldering, 3D printing, silicone casting</div>
   </div>
 </dialog>
@@ -631,20 +663,29 @@
   <div class="dlg-inner">
     <span class="badge">Wearable device · Team of 5</span>
     <h3>GatorCatch: Wearable Vacuum-Assisted Urinary Collection Device</h3>
-    <p class="hook">About half of adult women experience urinary incontinence, yet most external collection devices are designed for male anatomy. GatorCatch pairs a female-specific collection cup with a small unidirectional pump and a reservoir.</p>
+    <div class="outcome"><span>RESULT</span>A Class II 510(k) dual-predicate strategy, plus SolidWorks models and 3D-printed prototypes of the collection cup, pump housing and reservoir.</div>
     <div class="gallery">
       <figure><img class="contain" src="gatorcatch-system.jpg" alt="Full system model"><figcaption>Full system (SolidWorks)</figcaption></figure>
       <figure><img class="contain" src="gatorcatch-cup.jpg" alt="Collection cup drawing"><figcaption>Collection cup</figcaption></figure>
       <figure><img class="contain" src="gatorcatch-pump.jpg" alt="Pump housing drawing"><figcaption>Pump housing</figcaption></figure>
       <figure><img class="contain" src="gatorcatch-reservoir.jpg" alt="Reservoir drawing"><figcaption>Reservoir</figcaption></figure>
     </div>
-    <h4>Highlights</h4>
-    <ul class="did">
-      <li>Turned a clinician-identified need into a compact, discreet concept that avoids the drawbacks of catheters and gravity bags.</li>
-      <li>Evaluated silicone, TPU, PDMS and latex-free elastomers for biocompatibility and manufacturability; SolidWorks models and 3D-printed prototypes built with DFM/DFA.</li>
-      <li>Regulatory: Class II, traditional 510(k) with a dual-predicate strategy (urine drainage bags + suction aspirators), with IEC 60601 mapped for the active pump.</li>
-      <li>Prior art search across USPTO, EPO and WIPO, and a commercialization plan for a ~$4.2B (2024) UI device market.</li>
-    </ul>
+    <div class="cs">
+      <div class="cs-k">Problem</div>
+      <div class="cs-v">About half of adult women experience urinary incontinence. Catheters are invasive, and most external collection devices are designed for male anatomy.</div>
+      <div class="cs-k">What we did</div>
+      <div class="cs-v"><ul class="did">
+        <li>Turned a clinician-identified need into a compact, discreet concept: a female-specific cup, a small unidirectional pump and a reservoir.</li>
+        <li>Evaluated silicone, TPU, PDMS and latex-free elastomers for biocompatibility and manufacturability.</li>
+        <li>Built SolidWorks models and 3D-printed prototypes using DFM/DFA.</li>
+        <li>Ran a prior art search across USPTO, EPO and WIPO.</li>
+      </ul></div>
+      <div class="cs-k">Result</div>
+      <div class="cs-v"><ul class="did">
+        <li>Traditional 510(k) strategy with two predicates (urine drainage bags + suction aspirators), with IEC 60601 mapped for the active pump.</li>
+        <li>A commercialization plan for a ~$4.2B (2024) urinary incontinence device market.</li>
+      </ul></div>
+    </div>
     <div class="role"><b>My role</b> Design idea, materials research, prior art analysis, FDA regulatory pathway, commercialization plan, prototype building.</div>
   </div>
 </dialog>
@@ -654,17 +695,22 @@
   <div class="dlg-inner">
     <span class="badge">Customer discovery · NSF i-Corps method</span>
     <h3>Gator Grabber: TAVR Explant Device</h3>
-    <p class="hook">The first big wave of TAVR valves is aging, and removing them means working through heavy calcification. Brittle calcium can break off and cause a stroke. Gator Grabber is designed to capture those fragments at the moment they're released.</p>
+    <div class="outcome"><span>RESULT</span>A go/no-go commercialization assessment built on 15 interviews with surgeons, hospital administrators and regulatory specialists.</div>
     <div class="gallery">
       <figure><img src="gatorgrabber-cover.jpg" alt="Gator Grabber title graphic"><figcaption>Gator Grabber concept</figcaption></figure>
     </div>
-    <h4>Highlights</h4>
-    <ul class="did">
-      <li>15 structured interviews with cardiovascular surgeons, hospital administrators and regulatory specialists.</li>
-      <li>Validated unmet needs: stroke from calcium emboli, annular/root rupture, long operative times, and variability between surgeons.</li>
-      <li>Competitive landscape of existing explant tools and techniques, combined with clinical feedback into a go/no-go assessment.</li>
-      <li>Investigated a Class II 510(k) pathway and reviewed relevant IP.</li>
-    </ul>
+    <div class="cs">
+      <div class="cs-k">Problem</div>
+      <div class="cs-v">The first big wave of TAVR valves is aging, and removing them means working through heavy calcification. Brittle calcium can break off and cause a stroke, and today's explant tools rely on forceful manual dissection.</div>
+      <div class="cs-k">What we did</div>
+      <div class="cs-v"><ul class="did">
+        <li>Held 15 structured interviews with cardiovascular surgeons, hospital administrators and regulatory specialists.</li>
+        <li>Mapped the competing explant tools and techniques.</li>
+        <li>Investigated a Class II 510(k) pathway and reviewed relevant IP.</li>
+      </ul></div>
+      <div class="cs-k">Result</div>
+      <div class="cs-v">Validated unmet needs (stroke from calcium emboli, annular/root rupture, long operative times, variability between surgeons) and combined them into a go/no-go assessment.</div>
+    </div>
     <div class="role"><b>My role</b> Technology, product and commercialization plans; competitor devices and techniques analysis.</div>
   </div>
 </dialog>
@@ -674,16 +720,21 @@
   <div class="dlg-inner">
     <span class="badge">CAD · Biomaterials · 2025</span>
     <h3>Bone Tissue Scaffold Design</h3>
-    <p class="hook">A scaffold gives bone cells a temporary framework to grow into while the body rebuilds a defect. This project designed a 3D-printable one in Fusion 360.</p>
+    <div class="outcome"><span>RESULT</span>A 3D-printable 20 mm scaffold model with interconnected ~1.5 mm pores, published on GitHub with its design report.</div>
     <div class="gallery">
       <figure><img class="contain" src="bone-scaffold.jpg" alt="Fusion 360 model of the porous scaffold cube"><figcaption>Fusion 360 model</figcaption></figure>
     </div>
-    <h4>Highlights</h4>
-    <ul class="did">
-      <li>20 × 20 × 20 mm scaffold with ~1.5 mm pores patterned through the X, Y and Z axes (~1 mm walls), giving interconnected channels for cell migration and vascularization.</li>
-      <li>Intended materials: hydroxyapatite (osteoconductive) and tricalcium phosphate (resorbable), suited to SLS or stereolithography printing.</li>
-      <li>Documented limitations and next steps: patient-specific geometry from CT/MRI, FEA for mechanical strength, drug-delivery channels and multi-material gradients.</li>
-    </ul>
+    <div class="cs">
+      <div class="cs-k">Problem</div>
+      <div class="cs-v">Bone defects need a temporary framework that cells can grow into while the body rebuilds bone. It has to be porous enough for cells and blood vessels, and printable from bioactive materials.</div>
+      <div class="cs-k">What I did</div>
+      <div class="cs-v"><ul class="did">
+        <li>Modeled a 20 × 20 × 20 mm scaffold in Fusion 360 with ~1.5 mm pores patterned through the X, Y and Z axes (~1 mm walls).</li>
+        <li>Specified hydroxyapatite (osteoconductive) and tricalcium phosphate (resorbable), suited to SLS or stereolithography printing.</li>
+      </ul></div>
+      <div class="cs-k">Result</div>
+      <div class="cs-v">An STL ready for printing and a design report that documents limitations and next steps: CT/MRI-based patient-specific geometry, FEA for mechanical strength, drug-delivery channels and multi-material gradients.</div>
+    </div>
     <p style="margin-top:22px"><a class="btn btn-paper" href="https://github.com/shraddham16/Bone-Scaffold_Biomedical" target="_blank" rel="noopener">View on GitHub →</a></p>
   </div>
 </dialog>
@@ -693,12 +744,18 @@
   <div class="dlg-inner">
     <span class="badge">Biosignals · Machine learning</span>
     <h3>Mobile Emotion Recognition using Machine Learning</h3>
-    <p class="hook">Can the body tell us how someone feels? This project combined physiological and behavioral signals to classify emotional state.</p>
-    <ul class="did">
-      <li>Developed an acquisition workflow combining facial EMG, PPG/pulse-pressure, keystroke dynamics and speech across multiple data-collection sessions.</li>
-      <li>Supported signal conditioning, feature extraction (e.g. HRV, MAV, spectral features) and analysis for emotion-state classification.</li>
-      <li>Built hands-on experience in biosignal acquisition and multimodal data processing.</li>
-    </ul>
+    <div class="outcome"><span>RESULT</span>A multimodal acquisition workflow (EMG, PPG, keystrokes and speech) feeding emotion-state classification.</div>
+    <div class="cs">
+      <div class="cs-k">Problem</div>
+      <div class="cs-v">Can the body tell us how someone feels? No single signal is reliable, so the project combined physiological and behavioral data.</div>
+      <div class="cs-k">What I did</div>
+      <div class="cs-v"><ul class="did">
+        <li>Developed an acquisition workflow combining facial EMG, PPG/pulse-pressure, keystroke dynamics and speech across multiple data-collection sessions.</li>
+        <li>Supported signal conditioning, feature extraction (e.g. HRV, MAV, spectral features) and analysis for classification.</li>
+      </ul></div>
+      <div class="cs-k">Result</div>
+      <div class="cs-v">Hands-on experience in biosignal acquisition and multimodal data processing.</div>
+    </div>
   </div>
 </dialog>
 
@@ -779,7 +836,7 @@
     ['Dipole antennas','eeg-dipole-base.jpg','Dipole antennas threaded through a 3D-printed base act as the "neurons", our controllable signal sources.'],
     ['Pour the brain','eeg-gel-phantom.jpg','A conductive gelatin–saline brain, cast in a 3D-printed head mold around the antennas.'],
     ['Make a mold','eeg-silicone-mold.jpg','A flexible platinum-cure silicone negative mold, so a thin skull can be released without cracking.'],
-    ['Cast the skull','eeg-skull-cast.jpg','A 0.5–0.6 mm dental-plaster skull layer, formulated to approach human skull resistivity.'],
+    ['Cast the skull','eeg-skull-cast.jpg','An 8 mm dental-plaster skull layer, formulated to approach human skull resistivity.'],
     ['Assemble','eeg-skull-assembled.jpg','Skull cast in place over the gel brain: a full multi-layer head phantom.'],
     ['Electrodes + PCB','eeg-electrodes.jpg','Gold electrode arrays at different sizes and pitches, wired to the sub-scalp EEG acquisition PCB.'],
     ['Record a seizure','eeg-ictal-scope.jpg','Pre-ictal → ictal EEG played into the antennas: rhythmic ictal bursts come through the skull and are picked up on the scope.']
